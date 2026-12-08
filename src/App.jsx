@@ -1,32 +1,20 @@
-import React, { useState } from 'react'
+import React from 'react'
 
-// useState Hook 
-
+// Form handling in React can be done using controlled components, where the form data is handled by the component's state. Here's an example of a simple form handling in React
 const App = () => {
-
-  const [count, setCount] = useState(0)
-  function increaseCount() {
-    setCount(count + 1)
+  const submitHandler = (e) => {
+    e.preventDefault()
+    // Handle form submission logic here
+    console.log('form Submitted');
   }
-  function decreaseCount() {
-    if (count > 0) {
-      setCount(count - 1)
-    }
-  }
-  function resetCount() {
-    setCount(0)
-  }
-  function jump5number() {
-    setCount(count + 5)
-  }
-
   return (
     <div>
-      <h1>{count}</h1>
-      <button onClick={increaseCount}>Increase</button>
-      <button onClick={decreaseCount}>Decrease</button>
-      <button onClick={jump5number}>Jump 5</button>
-      <button onClick={resetCount}>Reset</button>
+      <form onSubmit={(e)=>{
+        submitHandler(e)
+      }}>
+        <input type="text" placeholder="Enter your name" />
+        <button>Submit</button>
+      </form>
     </div>
   )
 }
