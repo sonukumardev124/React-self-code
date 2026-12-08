@@ -1,13 +1,16 @@
-import React from 'react'
+import React, {useState} from 'react'
+//  Use state Hook
 
 const App = () => {
-  function btnClick() {
-    console.log('Button clicked')
+
+  const [num, setNum] = useState(0)
+  function changeNum() {
+    setNum(num + 1)
   }
   return (
     <div>
-      Hello React
-      <button onClick={btnClick}>Click me</button>
+      <h1>Value of num is {num}</h1>
+      <button onClick={changeNum}>click</button>
     </div>
   )
 }
